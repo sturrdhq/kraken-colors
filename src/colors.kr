@@ -1,0 +1,52 @@
+/// A color with red, green and blue, each from 0 to 255.
+pub struct Color {
+    pub red: u8
+    pub green: u8
+    pub blue: u8
+
+    /// The color as text, such as `#ff5b3a`.
+    pub fn hex(&self) -> str {
+        return f"#{self.red:02x}{self.green:02x}{self.blue:02x}"
+    }
+
+    /// A color between this one and `other`. With 0.0 it is this one, and with 1.0 it is `other`.
+    pub fn mix(&self, other: &Color, amount: f64) -> Color {
+        let part = amount.max(0.0).min(1.0)
+        return Color(
+            red: between(self.red, other.red, part),
+            green: between(self.green, other.green, part),
+            blue: between(self.blue, other.blue, part),
+        )
+    }
+
+    /// The same color with more white in it.
+    pub fn lighter(&self, amount: f64) -> Color {
+        return self.mix(&rgb(255, 255, 255), amount)
+    }
+
+    /// The same color with more black in it.
+    pub fn darker(&self, amount: f64) -> Color {
+        return self.mix(&rgb(0, 0, 0), amount)
+    }
+
+    /// Is this color so dark that white text is easier to read on it than black text?
+    pub fn is_dark(&self) -> bool {
+        return self.red as f64 * 0.299 + self.green as f64 * 0.587 + self.blue as f64 * 0.114 <
+            128.0
+    }
+
+    /// `text` in this color, for a terminal.
+    pub fn paint(&self, text: &str) -> str {
+        return f"\u{1b}[38;2;{self.red};{self.green};{self.blue}m{text}\u{1b}[0m"
+    }
+}
+
+/// Makes a color from red, green and blue.
+pub fn rgb(red: u8, green: u8, blue: u8) -> Color {
+    return Color(red: red, green: green, blue: blue)
+}
+
+fn between(from_value: u8, to_value: u8, part: f64) -> u8 {
+    let start = from_value as f64
+    return (start + (to_value as f64 - start) * part).round() as u8
+}

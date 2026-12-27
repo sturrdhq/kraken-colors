@@ -1,0 +1,9 @@
+import "colors"
+
+fn main() {
+    let coral = colors.rgb(255, 91, 58)
+    for step in 0..5 {
+        let color = coral.darker(step as f64 / 5.0)
+        print(color.paint("■■■■"), color.hex())
+    }
+}
