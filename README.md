@@ -2,7 +2,7 @@
 
 A small library for colors in [Kraken](https://kraken.thesunset.live) programs. It has no dependencies.
 
-```
+```kraken
 import "colors"
 
 fn main() {
@@ -22,9 +22,9 @@ fn main() {
 | `color.is_dark()` | Is white text easier to read on it than black text? |
 | `color.paint("Hello")` | Text in this color, for a terminal |
 
-Libraries from git need a version of Kraken that isn't released yet. Then this adds it to a project:
+Add it to a project:
 
-```
+```sh
 kraken add github.com/sturrdhq/kraken-colors
 ```
 
