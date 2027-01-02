@@ -1,4 +1,6 @@
 [package]
 name = "colors"
-version = "1.0.0"
-kraken = "0.3"
+version = "1.0.1"
+description = "Colors for the terminal: mix them, make them lighter or darker, and write in color"
+license = "MIT"
+kraken = "0.9"
